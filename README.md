@@ -1,3 +1,9 @@
+> **About this fork.** Branch `knot-3341-candidate-filter` carries a small
+> patch on top of the upstream release tag `v1.3.0`: a NAT-traversal address filter and a round interval passed through to noq-proto, for both the client's remote candidates and the server's REACH_OUT addresses. It exists until an
+> upstream release has the same screening; see
+> <https://github.com/n0-computer/iroh/issues/4735>. Use it pinned by full
+> commit id. The default branch is upstream's, unchanged.
+
 <h1 align="center"><a href="https://iroh.computer"><img alt="iroh" src="./.img/iroh_wordmark.svg" width="100" /></a></h1>
 
 <h3 align="center">
