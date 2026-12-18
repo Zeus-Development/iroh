@@ -547,6 +547,30 @@ impl QuicTransportConfigBuilder {
         self
     }
 
+    /// Screens the addresses holepunching may probe, on every connection.
+    ///
+    /// The filter sees each candidate in canonical form and returns `true` to allow it. It
+    /// covers both roles: as the client, the remote's advertised NAT traversal candidates;
+    /// as the server, the addresses a connected client asks this endpoint to probe in its
+    /// REACH_OUT frames. A refused address is never stored or probed. By default every
+    /// address is allowed.
+    pub fn nat_traversal_address_filter(
+        mut self,
+        filter: impl Fn(std::net::SocketAddr) -> bool + Send + Sync + 'static,
+    ) -> Self {
+        self.0.nat_traversal_address_filter(Some(Arc::new(filter)));
+        self
+    }
+
+    /// Sets the least time between two holepunching rounds on a connection.
+    ///
+    /// Two rounds may start at once, then one per interval, on either side, so a remote
+    /// cannot re-arm probes at the rate of its own frames. By default there is no limit.
+    pub fn nat_traversal_round_interval(mut self, interval: Duration) -> Self {
+        self.0.nat_traversal_round_interval(Some(interval));
+        self
+    }
+
     /// Configures qlog capturing by setting a [`QlogFactory`].
     ///
     /// This assigns a [`QlogFactory`] that produces qlog capture configurations for

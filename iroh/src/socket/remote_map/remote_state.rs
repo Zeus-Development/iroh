@@ -973,7 +973,7 @@ impl State {
                     | Error::ExtensionNotNegotiated => {
                         // Fatal, no need to retry for now
                     }
-                    Error::Multipath(_) | Error::NotEnoughAddresses => {
+                    Error::Multipath(_) | Error::NotEnoughAddresses | Error::TooSoon => {
                         // Retry in a bit
                         let now = Instant::now();
                         let next_hp = now + Duration::from_millis(100);
