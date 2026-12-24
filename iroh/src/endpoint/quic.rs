@@ -568,8 +568,10 @@ impl QuicTransportConfigBuilder {
 
     /// Sets the least time between two holepunching rounds on a connection.
     ///
-    /// Two rounds may start at once, then one per interval, on either side, so a remote
-    /// cannot re-arm probes at the rate of its own frames. By default there is no limit.
+    /// A client may start two rounds at once and a server takes three, one more so that a
+    /// client's late or retransmitted frame keeps its round; then one round per interval on
+    /// either side. So a remote cannot re-arm probes at the rate of its own frames. By default
+    /// there is no limit.
     pub fn nat_traversal_round_interval(mut self, interval: Duration) -> Self {
         self.0.nat_traversal_round_interval(Some(interval));
         self
